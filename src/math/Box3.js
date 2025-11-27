@@ -1,5 +1,6 @@
 import { Vector3 } from './Vector3.js';
 import { Sphere } from './Sphere.js';
+import { Matrix4 } from './Matrix4.js';
 
 /**
  * @author bhouston / http://clara.io
@@ -164,13 +165,6 @@ Object.assign( Box3.prototype, {
 	},
 
 	getCenter: function ( target ) {
-
-		if ( target === undefined ) {
-
-			console.warn( 'THREE.Box3: .getCenter() target is now required' );
-			target = new Vector3();
-
-		}
 
 		return this.isEmpty() ? target.set( 0, 0, 0 ) : target.addVectors( this.min, this.max ).multiplyScalar( 0.5 );
 
@@ -384,7 +378,7 @@ Object.assign( Box3.prototype, {
 
 		}
 
-		return ( min <= plane.constant && max >= plane.constant );
+		return ( min <= - plane.constant && max >= - plane.constant );
 
 	},
 
